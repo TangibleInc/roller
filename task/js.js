@@ -11,7 +11,7 @@ import json from '@rollup/plugin-json'
 import polyfillNode from 'rollup-plugin-polyfill-node'
 import { nodeResolve } from '@rollup/plugin-node-resolve'
 import replace from '@rollup/plugin-replace'
-import injectProcessEnv from 'rollup-plugin-inject-process-env'
+import injectProcessEnv from '../lib/rollup-plugin-inject-process-env/index.js'
 /**
  * Using fork of rollup-plugin-styles with updated dependencies
  * https://github.com/plumelo/rollup-plugin-styler
