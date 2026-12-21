@@ -212,4 +212,20 @@ test('Archive', async () => {
   ok(await fileExists(archive.dest), `created archive ${archive.dest}`)
 })
 
+test('Source with error', async () => {
+  let result: CommandResult
+  const cwd = process.cwd()
+  process.chdir('src-with-error')
+
+  try {
+    result = await runCommand('../../run', ['build'])
+  } catch (e) {
+    console.log(e)
+  }
+  ok(result && result.code===1, 'should exit with error code 1')
+
+  // Restore
+  process.chdir(cwd)
+})
+
 run()

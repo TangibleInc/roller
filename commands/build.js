@@ -21,6 +21,7 @@ export default async function build(props) {
   console.log('..Building from', path.relative(cwd, inputOptions.input))
 
   const startTime = new Date()
+  const builtFile = outputOptions.file.replace(/\.tmp$/, '')
 
   try {
     const bundle = await rollup.rollup(inputOptions)
@@ -28,12 +29,19 @@ export default async function build(props) {
     await bundle.write(outputOptions)
     await bundle.close()
   } catch (e) {
+
     // Same format as in ./dev
     displayError(e, config)
+
+    // Exit with error code if build fails, unlike during dev task
+    console.error(
+      'Failed',
+      path.relative(cwd, builtFile)
+    )
+    process.exit(1)
   }
 
   const duration = new Date() - startTime
-  const builtFile = outputOptions.file.replace(/\.tmp$/, '')
   const fileSize = await getFileSize(builtFile)
 
   console.log(
