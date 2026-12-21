@@ -112,6 +112,12 @@ test('Build - Production', async () => {
   for (const task of testConfig.build) {
     if (task.dest) {
       ok(await fileExists(task.dest), `built target exists: ${task.dest}`)
+      
+      if (task.dest==='build/test.min.css') {
+        // CSS minify
+        const content = await fs.readFile(task.dest, 'utf8')
+        ok(content.includes(`var(--x) 0%,`), `minified css keeps 0%`)
+      }
     }
   }
 })
