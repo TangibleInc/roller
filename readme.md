@@ -182,16 +182,15 @@ export default {
     {
       src: 'src/index.js',
       dest: 'build/app.min.js',
-      alias: [
-        {
-          find: 'src',
-          replacement: path.resolve(projectRootDir, 'src')
-        }
-      ]
+      alias: {
+        'src': './src'
+      }
     },
   // ...
 }
 ```
+
+A target path that starts with `.` is relative to the project root. A target that starts with `window.` maps the import to a global variable.
 
 ##### importToGlobal
 
